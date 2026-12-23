@@ -1,0 +1,131 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyOsuFlat6AcfU9D3ggSY5Dn",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/irfanshagul3/-Computer-network-/blob/main/lab%20exp%201%2C2\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "OMZ006Du24ml",
+        "outputId": "e3e67f84-a203-4587-f871-cfb85dc7723e"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Final Hypothesis: ['Sunny', 'Warm', '?', 'Strong', '?', '?']\n"
+          ]
+        }
+      ],
+      "source": [
+        "\n",
+        "# FIND-S Algorithm\n",
+        "\n",
+        "import csv\n",
+        "\n",
+        "data = [\n",
+        "    ['Sunny', 'Warm', 'Normal', 'Strong', 'Warm', 'Same', 'Yes'],\n",
+        "    ['Sunny', 'Warm', 'High', 'Strong', 'Warm', 'Same', 'Yes'],\n",
+        "    ['Rainy', 'Cold', 'High', 'Strong', 'Warm', 'Change', 'No'],\n",
+        "    ['Sunny', 'Warm', 'High', 'Strong', 'Cool', 'Change', 'Yes']\n",
+        "]\n",
+        "\n",
+        "# Initialize hypothesis\n",
+        "hypothesis = data[0][:-1]\n",
+        "\n",
+        "# Apply FIND-S\n",
+        "for example in data:\n",
+        "    if example[-1] == 'Yes':\n",
+        "        for i in range(len(hypothesis)):\n",
+        "            if hypothesis[i] != example[i]:\n",
+        "                hypothesis[i] = '?'\n",
+        "\n",
+        "print(\"Final Hypothesis:\", hypothesis)\n"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "data = [\n",
+        "    ['Sunny', 'Warm', 'Normal', 'Strong', 'Warm', 'Same', 'Yes'],\n",
+        "    ['Sunny', 'Warm', 'High', 'Strong', 'Warm', 'Same', 'Yes'],\n",
+        "    ['Rainy', 'Cold', 'High', 'Strong', 'Warm', 'Change', 'No'],\n",
+        "    ['Sunny', 'Warm', 'High', 'Strong', 'Cool', 'Change', 'Yes']\n",
+        "]\n",
+        "\n",
+        "S = ['0'] * 6\n",
+        "G = [['?'] * 6]\n",
+        "\n",
+        "for row in data:\n",
+        "    x = row[:-1]\n",
+        "    target = row[-1]\n",
+        "\n",
+        "    if target == 'Yes':\n",
+        "        for i in range(6):\n",
+        "            if S[i] == '0':\n",
+        "                S[i] = x[i]\n",
+        "            elif S[i] != x[i]:\n",
+        "                S[i] = '?'\n",
+        "\n",
+        "    else:\n",
+        "        new_G = []\n",
+        "        for g in G:\n",
+        "            for i in range(6):\n",
+        "                if g[i] == '?' and S[i] != '?':\n",
+        "                    h = g.copy()\n",
+        "                    h[i] = S[i]\n",
+        "                    new_G.append(h)\n",
+        "        G = new_G\n",
+        "\n",
+        "print(\"Specific Hypothesis:\", S)\n",
+        "print(\"General Hypothesis:\", G)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "JOFSajJN4fSE",
+        "outputId": "53631783-f503-455c-f7f4-1f8ac0324b41"
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Specific Hypothesis: ['Sunny', 'Warm', '?', 'Strong', '?', '?']\n",
+            "General Hypothesis: [['Sunny', '?', '?', '?', '?', '?'], ['?', 'Warm', '?', '?', '?', '?'], ['?', '?', '?', 'Strong', '?', '?'], ['?', '?', '?', '?', 'Warm', '?'], ['?', '?', '?', '?', '?', 'Same']]\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
